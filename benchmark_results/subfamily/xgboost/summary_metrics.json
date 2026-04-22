@@ -1,0 +1,10 @@
+{
+  "overall_accuracy_original_set": 61.49903907751442,
+  "one_vs_all_accuracy": 91.63424124513618,
+  "total_test_samples": 1561,
+  "total_correct_predictions": 960,
+  "total_tp": 960,
+  "total_fp": 1,
+  "total_tn": 5634,
+  "total_fn": 601
+}
