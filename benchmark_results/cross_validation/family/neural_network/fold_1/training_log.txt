@@ -1,0 +1,217 @@
+Training started at: 2026-04-22 15:31:07
+==================================================
+Epoch [1/100] - Time: 0.61s
+  Train Loss: 6.5267, Train Acc: 1.76%
+  Val Loss: 5.9242, Val Acc: 31.84%
+Epoch [2/100] - Time: 0.49s
+  Train Loss: 5.5277, Train Acc: 18.67%
+  Val Loss: 4.8063, Val Acc: 60.84%
+Epoch [3/100] - Time: 0.66s
+  Train Loss: 4.4767, Train Acc: 38.66%
+  Val Loss: 3.6431, Val Acc: 71.41%
+Epoch [4/100] - Time: 0.70s
+  Train Loss: 3.4932, Train Acc: 51.05%
+  Val Loss: 2.6807, Val Acc: 76.28%
+Epoch [5/100] - Time: 0.73s
+  Train Loss: 2.7084, Train Acc: 62.82%
+  Val Loss: 2.0120, Val Acc: 80.19%
+Epoch [6/100] - Time: 0.65s
+  Train Loss: 2.0895, Train Acc: 71.29%
+  Val Loss: 1.4985, Val Acc: 84.36%
+Epoch [7/100] - Time: 0.62s
+  Train Loss: 1.6032, Train Acc: 77.14%
+  Val Loss: 1.1649, Val Acc: 86.49%
+Epoch [8/100] - Time: 0.61s
+  Train Loss: 1.2806, Train Acc: 82.01%
+  Val Loss: 0.9045, Val Acc: 88.73%
+Epoch [9/100] - Time: 0.62s
+  Train Loss: 0.9882, Train Acc: 86.01%
+  Val Loss: 0.7529, Val Acc: 90.25%
+Epoch [10/100] - Time: 0.58s
+  Train Loss: 0.8099, Train Acc: 88.66%
+  Val Loss: 0.6624, Val Acc: 91.21%
+Epoch [11/100] - Time: 0.68s
+  Train Loss: 0.6074, Train Acc: 91.71%
+  Val Loss: 0.5949, Val Acc: 92.03%
+Epoch [12/100] - Time: 0.60s
+  Train Loss: 0.5362, Train Acc: 92.30%
+  Val Loss: 0.5375, Val Acc: 92.99%
+Epoch [13/100] - Time: 0.59s
+  Train Loss: 0.4296, Train Acc: 93.78%
+  Val Loss: 0.4954, Val Acc: 93.25%
+Epoch [14/100] - Time: 0.58s
+  Train Loss: 0.3644, Train Acc: 94.49%
+  Val Loss: 0.4734, Val Acc: 93.45%
+Epoch [15/100] - Time: 0.62s
+  Train Loss: 0.2818, Train Acc: 95.90%
+  Val Loss: 0.4690, Val Acc: 93.55%
+Epoch [16/100] - Time: 0.64s
+  Train Loss: 0.2383, Train Acc: 96.86%
+  Val Loss: 0.4526, Val Acc: 93.50%
+Epoch [17/100] - Time: 0.68s
+  Train Loss: 0.2106, Train Acc: 96.92%
+  Val Loss: 0.4466, Val Acc: 93.55%
+Epoch [18/100] - Time: 0.58s
+  Train Loss: 0.1887, Train Acc: 96.80%
+  Val Loss: 0.4372, Val Acc: 93.60%
+Epoch [19/100] - Time: 0.57s
+  Train Loss: 0.1689, Train Acc: 97.84%
+  Val Loss: 0.4424, Val Acc: 93.60%
+Epoch [20/100] - Time: 0.57s
+  Train Loss: 0.1616, Train Acc: 97.35%
+  Val Loss: 0.4444, Val Acc: 93.55%
+Epoch [21/100] - Time: 0.56s
+  Train Loss: 0.1401, Train Acc: 98.06%
+  Val Loss: 0.4409, Val Acc: 93.65%
+Epoch [22/100] - Time: 0.54s
+  Train Loss: 0.1168, Train Acc: 97.91%
+  Val Loss: 0.4430, Val Acc: 93.75%
+Epoch [23/100] - Time: 0.56s
+  Train Loss: 0.1204, Train Acc: 98.12%
+  Val Loss: 0.4414, Val Acc: 93.91%
+Epoch [24/100] - Time: 0.60s
+  Train Loss: 0.1117, Train Acc: 98.03%
+  Val Loss: 0.4379, Val Acc: 93.91%
+Epoch [25/100] - Time: 0.65s
+  Train Loss: 0.1024, Train Acc: 98.34%
+  Val Loss: 0.4398, Val Acc: 93.85%
+Epoch [26/100] - Time: 0.81s
+  Train Loss: 0.0986, Train Acc: 97.97%
+  Val Loss: 0.4421, Val Acc: 93.85%
+Epoch [27/100] - Time: 0.70s
+  Train Loss: 0.0880, Train Acc: 98.34%
+  Val Loss: 0.4448, Val Acc: 93.91%
+Epoch [28/100] - Time: 0.71s
+  Train Loss: 0.0881, Train Acc: 98.06%
+  Val Loss: 0.4441, Val Acc: 94.01%
+Epoch [29/100] - Time: 0.64s
+  Train Loss: 0.0865, Train Acc: 98.52%
+  Val Loss: 0.4502, Val Acc: 93.96%
+Epoch [30/100] - Time: 0.78s
+  Train Loss: 0.0785, Train Acc: 98.31%
+  Val Loss: 0.4457, Val Acc: 94.06%
+Epoch [31/100] - Time: 1.21s
+  Train Loss: 0.0782, Train Acc: 98.31%
+  Val Loss: 0.4450, Val Acc: 94.01%
+Epoch [32/100] - Time: 0.90s
+  Train Loss: 0.0759, Train Acc: 98.61%
+  Val Loss: 0.4477, Val Acc: 93.85%
+Epoch [33/100] - Time: 0.91s
+  Train Loss: 0.0703, Train Acc: 98.40%
+  Val Loss: 0.4573, Val Acc: 93.91%
+Epoch [34/100] - Time: 0.84s
+  Train Loss: 0.0688, Train Acc: 98.34%
+  Val Loss: 0.4475, Val Acc: 93.80%
+Epoch [35/100] - Time: 0.63s
+  Train Loss: 0.0681, Train Acc: 98.43%
+  Val Loss: 0.4533, Val Acc: 93.80%
+Epoch [36/100] - Time: 0.82s
+  Train Loss: 0.0636, Train Acc: 98.61%
+  Val Loss: 0.4533, Val Acc: 93.85%
+Epoch [37/100] - Time: 0.64s
+  Train Loss: 0.0651, Train Acc: 98.61%
+  Val Loss: 0.4548, Val Acc: 94.06%
+Epoch [38/100] - Time: 0.61s
+  Train Loss: 0.0558, Train Acc: 98.89%
+  Val Loss: 0.4476, Val Acc: 94.06%
+Epoch [39/100] - Time: 0.64s
+  Train Loss: 0.0566, Train Acc: 98.77%
+  Val Loss: 0.4562, Val Acc: 94.01%
+Epoch [40/100] - Time: 0.59s
+  Train Loss: 0.0583, Train Acc: 98.52%
+  Val Loss: 0.4568, Val Acc: 93.91%
+Epoch [41/100] - Time: 0.52s
+  Train Loss: 0.0462, Train Acc: 98.98%
+  Val Loss: 0.4570, Val Acc: 94.01%
+Epoch [42/100] - Time: 0.53s
+  Train Loss: 0.0505, Train Acc: 98.64%
+  Val Loss: 0.4524, Val Acc: 93.91%
+Epoch [43/100] - Time: 0.62s
+  Train Loss: 0.0487, Train Acc: 98.77%
+  Val Loss: 0.4537, Val Acc: 93.96%
+Epoch [44/100] - Time: 0.59s
+  Train Loss: 0.0468, Train Acc: 98.86%
+  Val Loss: 0.4515, Val Acc: 94.11%
+Epoch [45/100] - Time: 0.89s
+  Train Loss: 0.0436, Train Acc: 99.01%
+  Val Loss: 0.4500, Val Acc: 93.91%
+Epoch [46/100] - Time: 0.88s
+  Train Loss: 0.0456, Train Acc: 98.64%
+  Val Loss: 0.4578, Val Acc: 94.06%
+Epoch [47/100] - Time: 0.74s
+  Train Loss: 0.0418, Train Acc: 99.01%
+  Val Loss: 0.4518, Val Acc: 93.96%
+Epoch [48/100] - Time: 0.76s
+  Train Loss: 0.0466, Train Acc: 98.68%
+  Val Loss: 0.4574, Val Acc: 94.01%
+Epoch [49/100] - Time: 0.94s
+  Train Loss: 0.0364, Train Acc: 99.23%
+  Val Loss: 0.4545, Val Acc: 93.96%
+Epoch [50/100] - Time: 0.84s
+  Train Loss: 0.0437, Train Acc: 98.71%
+  Val Loss: 0.4562, Val Acc: 93.85%
+Epoch [51/100] - Time: 0.90s
+  Train Loss: 0.0425, Train Acc: 98.80%
+  Val Loss: 0.4540, Val Acc: 94.01%
+Epoch [52/100] - Time: 0.73s
+  Train Loss: 0.0411, Train Acc: 98.89%
+  Val Loss: 0.4591, Val Acc: 93.91%
+Epoch [53/100] - Time: 0.65s
+  Train Loss: 0.0394, Train Acc: 98.92%
+  Val Loss: 0.4569, Val Acc: 93.96%
+Epoch [54/100] - Time: 0.84s
+  Train Loss: 0.0383, Train Acc: 99.01%
+  Val Loss: 0.4540, Val Acc: 94.06%
+Epoch [55/100] - Time: 0.81s
+  Train Loss: 0.0422, Train Acc: 98.83%
+  Val Loss: 0.4540, Val Acc: 94.01%
+Epoch [56/100] - Time: 0.83s
+  Train Loss: 0.0385, Train Acc: 98.80%
+  Val Loss: 0.4555, Val Acc: 94.16%
+Epoch [57/100] - Time: 0.84s
+  Train Loss: 0.0340, Train Acc: 98.89%
+  Val Loss: 0.4551, Val Acc: 94.06%
+Epoch [58/100] - Time: 0.90s
+  Train Loss: 0.0355, Train Acc: 99.08%
+  Val Loss: 0.4587, Val Acc: 94.06%
+Epoch [59/100] - Time: 0.84s
+  Train Loss: 0.0351, Train Acc: 99.14%
+  Val Loss: 0.4570, Val Acc: 93.96%
+Epoch [60/100] - Time: 0.77s
+  Train Loss: 0.0337, Train Acc: 98.83%
+  Val Loss: 0.4611, Val Acc: 93.91%
+Epoch [61/100] - Time: 0.91s
+  Train Loss: 0.0387, Train Acc: 98.92%
+  Val Loss: 0.4615, Val Acc: 94.01%
+Epoch [62/100] - Time: 0.76s
+  Train Loss: 0.0383, Train Acc: 98.95%
+  Val Loss: 0.4561, Val Acc: 94.06%
+Epoch [63/100] - Time: 0.60s
+  Train Loss: 0.0352, Train Acc: 99.08%
+  Val Loss: 0.4574, Val Acc: 94.01%
+Epoch [64/100] - Time: 0.71s
+  Train Loss: 0.0338, Train Acc: 99.17%
+  Val Loss: 0.4588, Val Acc: 94.01%
+Epoch [65/100] - Time: 0.69s
+  Train Loss: 0.0359, Train Acc: 99.08%
+  Val Loss: 0.4567, Val Acc: 94.01%
+Epoch [66/100] - Time: 0.65s
+  Train Loss: 0.0328, Train Acc: 99.04%
+  Val Loss: 0.4597, Val Acc: 94.01%
+Epoch [67/100] - Time: 0.60s
+  Train Loss: 0.0367, Train Acc: 99.04%
+  Val Loss: 0.4576, Val Acc: 94.01%
+Epoch [68/100] - Time: 0.56s
+  Train Loss: 0.0323, Train Acc: 99.20%
+  Val Loss: 0.4607, Val Acc: 94.06%
+Epoch [69/100] - Time: 0.56s
+  Train Loss: 0.0323, Train Acc: 99.08%
+  Val Loss: 0.4604, Val Acc: 94.01%
+Epoch [70/100] - Time: 0.72s
+  Train Loss: 0.0317, Train Acc: 99.11%
+  Val Loss: 0.4579, Val Acc: 94.06%
+Epoch [71/100] - Time: 0.68s
+  Train Loss: 0.0323, Train Acc: 99.11%
+  Val Loss: 0.4622, Val Acc: 94.01%
+
+Early stopping at epoch 71.

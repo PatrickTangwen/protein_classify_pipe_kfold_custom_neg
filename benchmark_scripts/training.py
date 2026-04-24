@@ -5,6 +5,7 @@ from torch.utils.data import DataLoader, TensorDataset
 import numpy as np
 import time
 import os
+import copy
 import joblib
 import matplotlib.pyplot as plt
 
@@ -120,7 +121,7 @@ def train_pytorch_model(model_class, X_train, y_train, X_val, y_val, output_dir)
 
         if val_acc > best_val_acc:
             best_val_acc = val_acc
-            best_model_state = model.state_dict().copy()
+            best_model_state = copy.deepcopy(model.state_dict())
             patience_counter = 0
         else:
             patience_counter += 1

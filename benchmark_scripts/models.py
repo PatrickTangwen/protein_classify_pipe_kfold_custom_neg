@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
 from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier, AdaBoostClassifier
-from sklearn.svm import SVC
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
@@ -59,21 +58,27 @@ class ImprovedProteinClassifier(nn.Module):
         return output
 
 # Dictionary of models to be benchmarked
+MODEL_DISPLAY_NAMES = {
+    'random_forest': 'Random Forest',
+    'neural_network': 'Neural Network',
+    'logistic_regression': 'Logistic Regression',
+    'extra_trees': 'Extra Trees',
+    'knn': 'K-Nearest Neighbor',
+    'naive_bayes': 'Naive Bayes',
+    'xgboost': 'XGBoost',
+}
+
 MODELS = {
     'random_forest': {
         'model': RandomForestClassifier(n_estimators=100, random_state=config.RANDOM_SEED, n_jobs=-1),
         'type': 'sklearn'
     },
-    'svm': {
-        'model': SVC(kernel='rbf', probability=True, random_state=config.RANDOM_SEED),
-        'type': 'sklearn'
+    'neural_network': {
+        'model': ImprovedProteinClassifier,
+        'type': 'pytorch'
     },
-    # 'neural_network': {
-    #     'model': ImprovedProteinClassifier, # The class, not an instance
-    #     'type': 'pytorch'
-    # },
     'logistic_regression': {
-        'model': LogisticRegression(random_state=config.RANDOM_SEED, max_iter=1000, n_jobs=-1),
+        'model': LogisticRegression(random_state=config.RANDOM_SEED, max_iter=1000, n_jobs=1),
         'type': 'sklearn'
     },
     'extra_trees': {

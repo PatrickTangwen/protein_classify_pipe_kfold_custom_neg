@@ -1,0 +1,77 @@
+=== Confidence Threshold Analysis ===
+
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| Confidence Threshold   |   Original Test Proteins Above Threshold |   % of Original Test Set Retained |   One-vs-All Accuracy (%) |
++========================+==========================================+===================================+===========================+
+| 0.0 (Full Test Set)    |                                     1517 |                             100   |                     97.23 |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| 0.1                    |                                     1479 |                              97.5 |                     97.73 |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| 0.3                    |                                     1449 |                              95.5 |                     97.9  |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| 0.5                    |                                     1343 |                              88.5 |                     98.28 |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| 0.7                    |                                      974 |                              64.2 |                     99.21 |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+| 0.9                    |                                      590 |                              38.9 |                     99.76 |
++------------------------+------------------------------------------+-----------------------------------+---------------------------+
+
+
+Column Definitions:
+* Confidence Threshold: The threshold value applied. '0.0' indicates evaluation on the complete test set without filtering by confidence.
+* Original Test Proteins Above Threshold: The number of original test proteins, excluding negative controls, with confidence >= the threshold.
+* % of Original Test Set Retained: The percentage of original test proteins retained after thresholding.
+* One-vs-All Accuracy (%): For each subfamily, treats the classification as a binary problem with its target positives and class-specific negative controls. Accuracy is (TP + TN) / (TP + TN + FP + FN).
+
+
+=== Overall Classification Statistics (One-vs-All Approach) ===
++-----------------------------------------------+---------+
+| Metric                                        | Value   |
++===============================================+=========+
+| Total Test Proteins (Original Set)            | 1517    |
++-----------------------------------------------+---------+
+| Total Negative Controls                       | 4766    |
++-----------------------------------------------+---------+
+| Total Test Samples (incl. Negative Controls)  | 6283    |
++-----------------------------------------------+---------+
+| Total Correct Predictions (Original Set)      | 1343    |
++-----------------------------------------------+---------+
+| One-vs-All Accuracy (incl. Negative Controls) | 97.23%  |
++-----------------------------------------------+---------+
+
+=== One-vs-All Binary Classification Metrics ===
+
+Note: These metrics treat each subfamily as a separate binary problem against its class-specific negative controls, then aggregate the counts across classes.
+
++----------------------+-----------+
+| Metric               |     Value |
++======================+===========+
+| True Positives (TP)  | 1343      |
++----------------------+-----------+
+| False Positives (FP) |    0      |
++----------------------+-----------+
+| True Negatives (TN)  | 4766      |
++----------------------+-----------+
+| False Negatives (FN) |  174      |
++----------------------+-----------+
+| Precision            |    1      |
++----------------------+-----------+
+| Recall/Sensitivity   |    0.8853 |
++----------------------+-----------+
+| Specificity          |    1      |
++----------------------+-----------+
+| F1 Score             |    0.9392 |
++----------------------+-----------+
+| One-vs-All Accuracy  |    0.9723 |
++----------------------+-----------+
+
+=== Misclassification Statistics (Original Test Set) ===
++--------------------------+---------+--------------+
+| Error Type               |   Count | Percentage   |
++==========================+=========+==============+
+| Total Misclassifications |     174 | 100%         |
++--------------------------+---------+--------------+
+| Same Family Errors       |     119 | 68.39%       |
++--------------------------+---------+--------------+
+| Different Family Errors  |      55 | 31.61%       |
++--------------------------+---------+--------------+

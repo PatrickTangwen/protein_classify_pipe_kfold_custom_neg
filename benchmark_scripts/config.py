@@ -4,6 +4,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_SOURCE_DIR = os.path.join(BASE_DIR, 'data_source')
 RESULTS_DIR = os.path.join(BASE_DIR, 'benchmark_results')
+CROSS_VALIDATION_RESULTS_DIR = os.path.join(RESULTS_DIR, 'cross_validation')
 
 # Input data files
 PROTEIN_DATA_PATH = os.path.join(DATA_SOURCE_DIR, 'data_new.csv')
@@ -11,6 +12,7 @@ SUPERFAMILY_MAP_PATH = os.path.join(DATA_SOURCE_DIR, 'fam2supefamily.csv')
 
 # --- Reproducibility ---
 RANDOM_SEED = 42
+CV_FOLDS = 3
 
 # --- Model & Feature Configuration ---
 MAX_DOMAINS = 50

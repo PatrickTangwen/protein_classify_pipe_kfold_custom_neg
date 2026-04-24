@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.9595725505343118,
+  "precision": 0.9994481236203091,
+  "recall": 0.8526365348399246,
+  "f1_score": 0.9202235772357723,
+  "auc": 0.9884797397219758,
+  "original_test_accuracy": 0.8526365348399246,
+  "total_tp": 1811,
+  "total_fp": 1,
+  "total_tn": 5642,
+  "total_fn": 313,
+  "total_test_samples": 2124,
+  "total_correct_predictions": 1811,
+  "fold": 1
+}
