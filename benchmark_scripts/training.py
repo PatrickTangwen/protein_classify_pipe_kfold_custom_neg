@@ -6,10 +6,12 @@ import numpy as np
 import time
 import os
 import copy
-import joblib
 import matplotlib.pyplot as plt
 
 import config
+
+plt.rcParams['pdf.fonttype'] = 42
+plt.rcParams['ps.fonttype'] = 42
 
 # (Note: The evaluation functions will be moved to evaluation.py later)
 # For now, let's assume a placeholder function
@@ -19,7 +21,7 @@ def placeholder_evaluation(model, X_val, y_val, model_type):
 
 def train_sklearn_model(model, X_train, y_train, output_dir):
     """
-    Trains a Scikit-learn model and saves it.
+    Trains a Scikit-learn model without saving a model artifact.
     """
     print(f"Training Scikit-learn model: {model.__class__.__name__}...")
     start_time = time.time()
@@ -28,15 +30,13 @@ def train_sklearn_model(model, X_train, y_train, output_dir):
     
     end_time = time.time()
     print(f"Training completed in {end_time - start_time:.2f}s.")
-    
-    joblib.dump(model, os.path.join(output_dir, 'model.joblib'))
-    print(f"Model saved to {os.path.join(output_dir, 'model.joblib')}")
+    print("Model artifact saving is disabled.")
     
     return model
 
 def train_pytorch_model(model_class, X_train, y_train, X_val, y_val, output_dir):
     """
-    Trains the PyTorch neural network model, logs progress, and saves artifacts.
+    Trains the PyTorch neural network model and saves training diagnostics.
     """
     print("Training PyTorch model: ImprovedProteinClassifier...")
     log_file = os.path.join(output_dir, 'training_log.txt')
@@ -134,24 +134,27 @@ def train_pytorch_model(model_class, X_train, y_train, X_val, y_val, output_dir)
     total_time_taken = time.time() - start_time
     print(f"Training completed in {total_time_taken:.2f}s.")
     
-    # Save training history plot
+    # Save vector training diagnostics plot
     plt.figure(figsize=(12, 5))
     plt.subplot(1, 2, 1)
     plt.plot(history['train_loss'], label='Train Loss')
     plt.plot(history['val_loss'], label='Val Loss')
-    plt.title('Loss History')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
     plt.legend()
     plt.subplot(1, 2, 2)
     plt.plot(history['train_acc'], label='Train Accuracy')
     plt.plot(history['val_acc'], label='Validation Accuracy')
-    plt.title('Accuracy History')
+    plt.xlabel('Epoch')
+    plt.ylabel('Accuracy (%)')
     plt.legend()
-    plt.savefig(os.path.join(output_dir, 'training_history.png'))
+    history_plot_path = os.path.join(output_dir, 'training_loss_accuracy_history.pdf')
+    plt.savefig(history_plot_path, bbox_inches='tight')
     plt.close()
     
     model.load_state_dict(best_model_state)
-    torch.save(model.state_dict(), os.path.join(output_dir, 'model.pth'))
-    print(f"Model and history plot saved to {output_dir}")
+    print(f"Training history plot saved to {history_plot_path}")
+    print("Model artifact saving is disabled.")
 
     return model
 

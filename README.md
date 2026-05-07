@@ -164,8 +164,8 @@ benchmark_results/cross_validation/
 ├── subfamily/
 │   └── ...
 ├── benchmark_plots/
-│   ├── family_comparison.png
-│   └── subfamily_comparison.png
+│   ├── model_performance_benchmark_family_level_cross_validation.pdf
+│   └── model_performance_benchmark_subfamily_level_cross_validation.pdf
 ├── table2_summary.csv
 ├── table2_summary.md
 ├── table2_metric_definitions.md
@@ -179,10 +179,11 @@ Per-fold model output directories include:
 - `detailed_classification_results*.csv`
 - `binary_classification_metrics*.csv`
 - `summary_metrics.json`
-- `roc_curve_traditional.png`
-- `sensitivity_specificity_curve.png`
-- `model.joblib` for scikit-learn models
-- `model.pth`, `training_log.txt`, and `training_history.png` for the neural network
+- `traditional_roc_curve_{level}_level.pdf`
+- `sensitivity_vs_specificity_{level}_level.pdf`
+- `training_log.txt` and `training_loss_accuracy_history.pdf` for the neural network
+
+Model artifacts are not saved by the maintained benchmark pipeline.
 
 Family-level files use a `_family` suffix where needed.
 
@@ -197,14 +198,14 @@ benchmark_results/
 │   │   ├── detailed_classification_results_family.csv
 │   │   ├── binary_classification_metrics_family.csv
 │   │   ├── summary_metrics.json
-│   │   ├── roc_curve_traditional.png
-│   │   └── sensitivity_specificity_curve.png
+│   │   ├── traditional_roc_curve_family_level.pdf
+│   │   └── sensitivity_vs_specificity_family_level.pdf
 │   └── ...
 ├── subfamily/
 │   └── ...
 └── benchmark_plots/
-    ├── family_comparison.png
-    └── subfamily_comparison.png
+    ├── model_performance_benchmark_family_level_classification.pdf
+    └── model_performance_benchmark_subfamily_level_classification.pdf
 ```
 
 Single-split mode does not create `fold_metrics.csv`, `cross_validation_summary.json`, or the cross-validation Table 2 summary files. Those are specific to `--evaluation-mode cross_validation`.

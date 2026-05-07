@@ -8,6 +8,9 @@ import seaborn as sns
 import config
 from models import MODELS, MODEL_DISPLAY_NAMES
 
+plt.rcParams['pdf.fonttype'] = 42
+plt.rcParams['ps.fonttype'] = 42
+
 def _resolve_plot_inputs(level, evaluation_mode):
     if evaluation_mode == 'cross_validation':
         return (
@@ -92,18 +95,20 @@ def generate_benchmark_plots(level, output_dir=None, evaluation_mode='single_spl
     plt.style.use('seaborn-v0_8-whitegrid')
     plt.figure(figsize=(8, 7))
     
-    barplot = sns.barplot(x='Model', y='Accuracy', data=perf_df, palette='viridis', width=0.6)
+    barplot = sns.barplot(
+        x='Model',
+        y='Accuracy',
+        hue='Model',
+        data=perf_df,
+        palette='viridis',
+        width=0.6,
+        legend=False,
+    )
     
     title_suffix = (
         'Cross-Validation'
         if evaluation_mode == 'cross_validation'
         else 'Classification'
-    )
-    plt.title(
-        f'Model Performance Benchmark ({level.capitalize()}-Level {title_suffix})',
-        fontsize=16,
-        pad=20,
-        fontweight='bold',
     )
     plt.xlabel('Model', fontsize=12, fontweight='bold')
     plt.ylabel('One-vs-All Accuracy (incl. Negative Controls, %)', fontsize=12, fontweight='bold')
@@ -129,9 +134,13 @@ def generate_benchmark_plots(level, output_dir=None, evaluation_mode='single_spl
         benchmark_dir = output_dir
     
     os.makedirs(benchmark_dir, exist_ok=True)
-    plot_path = os.path.join(benchmark_dir, f'{level}_comparison.png')
+    plot_name = (
+        f'model_performance_benchmark_{level}_level_'
+        f'{title_suffix.lower().replace("-", "_")}.pdf'
+    )
+    plot_path = os.path.join(benchmark_dir, plot_name)
     
-    plt.savefig(plot_path, dpi=300)
+    plt.savefig(plot_path, bbox_inches='tight')
     print(f"\nBenchmark plot saved to: {plot_path}")
     
     plt.close()

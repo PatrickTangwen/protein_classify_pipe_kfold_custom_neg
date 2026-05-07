@@ -36,7 +36,7 @@ model_results_automl/
 │   ├── neural_network/
 │   │   ├── classification_report.txt
 │   │   ├── detailed_classification_results.csv
-│   │   └── roc_curve.png
+│   │   └── traditional_roc_curve_family_level.pdf
 │   │   └── ...
 │   ├── random_forest/
 │   │   └── ...
@@ -47,8 +47,8 @@ model_results_automl/
 │   │   └── ...
 │   └── ...
 └── benchmark/
-    ├── family_comparison.png
-    └── subfamily_comparison.png
+    ├── model_performance_benchmark_family_level_classification.pdf
+    └── model_performance_benchmark_subfamily_level_classification.pdf
 
 ## 3. Implementation Plan (Workflow Stages)
 
@@ -99,7 +99,7 @@ Next, we will define the models and create a generic training pipeline.
     *   It will feature a conditional block to handle the different training paradigms:
         *   **For Scikit-learn models**: Use the `.fit()` and `.predict_proba()` API.
         *   **For the PyTorch model**: Encapsulate the existing training loop (including optimizer, scheduler, early stopping, etc.).
-    *   After training, it will call evaluation functions and save the trained model artifact and all reports to the specified output directory.
+    *   After training, it will call evaluation functions and save reports to the specified output directory. Model artifacts are not saved.
 
 ### Stage 3: Orchestration with `run.py`
 
@@ -161,7 +161,7 @@ The final step is to compare the results from all models.
 3.  **Replicate PyTorch-Specific Outputs**:
     *   **Task**: Update the `train_pytorch_model` function in `training.py`.
     *   **Details**:
-        *   **Training History Plot**: The function will be modified to capture the training/validation loss and accuracy at each epoch. After training, it will use `matplotlib` to generate and save a `training_history.png` file, identical to the original.
+        *   **Training History Plot**: The function will capture the training/validation loss and accuracy at each epoch, then save a vector `training_loss_accuracy_history.pdf` file without a title inside the figure.
         *   **Training Log**: A simple logger will be added to the PyTorch training loop to capture epoch-by-epoch progress (loss, accuracy, time) and save it to `training_log.txt`. This will be specific to the neural network model.
 
 4.  **Standardize File Naming**:
@@ -169,4 +169,3 @@ The final step is to compare the results from all models.
     *   **Details**: All output files will be saved with standardized names (e.g., `classification_report.txt`, `training_log.txt`) directly inside their model-specific output directory (e.g., `model_results_automl/family/neural_network/`). This maintains the original file names while using the new directory structure for organization.
 
 By implementing these changes, the new pipeline will produce a set of reports for each model that is directly and easily comparable to the output of the original scripts.
-

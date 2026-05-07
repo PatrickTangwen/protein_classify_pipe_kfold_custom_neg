@@ -13,6 +13,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+plt.rcParams['pdf.fonttype'] = 42
+plt.rcParams['ps.fonttype'] = 42
+
 # Add the benchmark_scripts directory to Python path for imports
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import config
@@ -108,8 +111,6 @@ def generate_sensitivity_specificity_plot(results_file, output_dir, model_name, 
         # Styling
         plt.xlabel('Probability cutoff', fontsize=12, fontweight='bold')
         plt.ylabel('Sensitivity/Specificity', fontsize=12, fontweight='bold')
-        plt.title(f'Sensitivity vs Specificity: {model_name.replace("_", " ").title()} ({level.capitalize()}-Level)', 
-                  fontsize=14, fontweight='bold', pad=20)
         
         # Set axis limits and ticks to clearly show 0.0 points
         plt.xlim(-0.02, 1.02)
@@ -141,9 +142,9 @@ def generate_sensitivity_specificity_plot(results_file, output_dir, model_name, 
         
         # Save the plot
         os.makedirs(output_dir, exist_ok=True)
-        plot_filename = f'sensitivity_specificity_{model_name}_{level}.png'
+        plot_filename = f'sensitivity_vs_specificity_{model_name}_{level}_level.pdf'
         plot_path = os.path.join(output_dir, plot_filename)
-        plt.savefig(plot_path, dpi=300, bbox_inches='tight')
+        plt.savefig(plot_path, bbox_inches='tight')
         plt.close()
         
         print(f"✓ Plot saved: {plot_path}")

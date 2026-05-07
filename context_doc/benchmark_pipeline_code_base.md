@@ -71,8 +71,7 @@ model_results_automl/
 │   │   ├── detailed_classification_results_family.csv
 │   │   ├── binary_classification_metrics_family.csv
 │   │   ├── summary_metrics.json
-│   │   ├── model.pth
-│   │   ├── training_history.png
+│   │   ├── training_loss_accuracy_history.pdf
 │   │   └── training_log.txt
 │   ├── random_forest/
 │   │   ├── classification_report_family.txt
@@ -85,8 +84,8 @@ model_results_automl/
 │   │   └── ...
 │   └── ...
 └── benchmark/
-    ├── family_comparison.png
-    └── subfamily_comparison.png
+    ├── model_performance_benchmark_family_level_classification.pdf
+    └── model_performance_benchmark_subfamily_level_classification.pdf
 ```
 
 ## 4. Pipeline Workflow
@@ -138,12 +137,12 @@ This module precisely implements the data splitting and negative control logic f
 
 ### `training.py`
 This module provides a generic training interface.
-- **`train_sklearn_model()`**: Handles training for Scikit-learn models using the `.fit()` method and saves the final model using `joblib`.
+- **`train_sklearn_model()`**: Handles training for Scikit-learn models using the `.fit()` method without saving a model artifact.
 - **`train_pytorch_model()`**: Encapsulates the original PyTorch training loop, including:
     - **Optimizer**: AdamW with weight decay.
     - **Scheduler**: `ReduceLROnPlateau` on validation accuracy.
     - **Early Stopping**: Halts training if validation accuracy doesn't improve for a set number of epochs.
-    - **Artifacts**: Saves the best model state (`model.pth`), a log of the training process (`training_log.txt`), and a plot of loss/accuracy curves (`training_history.png`).
+    - **Diagnostics**: Saves a log of the training process (`training_log.txt`) and a vector plot of loss/accuracy curves (`training_loss_accuracy_history.pdf`), but does not save model artifacts.
 
 
 ### `evaluation.py`

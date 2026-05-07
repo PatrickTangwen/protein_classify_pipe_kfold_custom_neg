@@ -241,8 +241,8 @@ benchmark_results/cross_validation/table2_summary.csv
 benchmark_results/cross_validation/table2_summary.md
 benchmark_results/cross_validation/table2_metric_definitions.md
 benchmark_results/cross_validation/accuracy_context_comparison.csv
-benchmark_results/cross_validation/benchmark_plots/family_comparison.png
-benchmark_results/cross_validation/benchmark_plots/subfamily_comparison.png
+benchmark_results/cross_validation/benchmark_plots/model_performance_benchmark_family_level_cross_validation.pdf
+benchmark_results/cross_validation/benchmark_plots/model_performance_benchmark_subfamily_level_cross_validation.pdf
 ```
 
 Per-model cross-validation structure:
@@ -263,11 +263,11 @@ Each fold directory contains:
 - `classification_stats*.txt`
 - `detailed_classification_results*.csv`
 - `binary_classification_metrics*.csv`
-- `roc_curve_traditional.png`
-- `sensitivity_specificity_curve.png`
-- `model.joblib` or `model.pth`
+- `traditional_roc_curve_{level}_level.pdf`
+- `sensitivity_vs_specificity_{level}_level.pdf`
 
 Family-level files usually use a `_family` suffix. Subfamily-level files usually do not.
+Model artifacts are not saved by the maintained benchmark pipeline.
 
 Single-split outputs are stored in:
 
@@ -286,16 +286,14 @@ benchmark_results/family/random_forest/
 ├── detailed_classification_results_family.csv
 ├── binary_classification_metrics_family.csv
 ├── summary_metrics.json
-├── roc_curve_traditional.png
-├── sensitivity_specificity_curve.png
-└── model.joblib
+├── traditional_roc_curve_family_level.pdf
+└── sensitivity_vs_specificity_family_level.pdf
 ```
 
 For the neural network, the directory also includes:
 
-- `model.pth`
 - `training_log.txt`
-- `training_history.png`
+- `training_loss_accuracy_history.pdf`
 
 Single split does not create:
 
@@ -368,7 +366,7 @@ Maintains the current benchmark model registry and defines the neural network ar
 
 `benchmark_scripts/training.py`
 
-Trains scikit-learn and PyTorch models. Scikit-learn models are saved as `model.joblib`; the neural network is saved as `model.pth` and also writes training logs and training history plots.
+Trains scikit-learn and PyTorch models for immediate evaluation. Model artifacts are not saved; the neural network still writes training logs and training history plots.
 
 `benchmark_scripts/evaluation.py`
 

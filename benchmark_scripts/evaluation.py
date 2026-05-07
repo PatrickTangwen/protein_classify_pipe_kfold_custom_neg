@@ -9,6 +9,9 @@ import torch
 from sklearn.metrics import auc, roc_auc_score, roc_curve
 from tabulate import tabulate
 
+plt.rcParams['pdf.fonttype'] = 42
+plt.rcParams['ps.fonttype'] = 42
+
 
 def get_prediction_outputs(model, model_type, X_val):
     """
@@ -657,18 +660,16 @@ def generate_roc_curve(results_df, output_dir, level):
 
     plt.xlabel('Probability cutoff', fontsize=12, fontweight='bold')
     plt.ylabel('Sensitivity/Specificity', fontsize=12, fontweight='bold')
-    plt.title(
-        f'Sensitivity vs Specificity ({level.capitalize()}-Level)',
-        fontsize=14,
-        fontweight='bold',
-        pad=20,
-    )
     plt.xlim(-0.02, 1.02)
     plt.ylim(-0.02, 1.02)
     plt.grid(True, alpha=0.3, which='major')
     plt.legend(loc='center right', fontsize=11)
     plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, 'sensitivity_specificity_curve.png'), dpi=300, bbox_inches='tight')
+    sensitivity_plot_path = os.path.join(
+        output_dir,
+        f'sensitivity_vs_specificity_{level}_level.pdf',
+    )
+    plt.savefig(sensitivity_plot_path, bbox_inches='tight')
     plt.close()
 
     fpr, tpr, _ = roc_curve(y_true_binary, y_scores)
@@ -678,9 +679,12 @@ def generate_roc_curve(results_df, output_dir, level):
     plt.plot([0, 1], [0, 1], color='navy', linewidth=2, linestyle='--')
     plt.xlabel('False Positive Rate')
     plt.ylabel('True Positive Rate')
-    plt.title(f'Traditional ROC Curve ({level.capitalize()}-Level)')
     plt.legend(loc='lower right')
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, 'roc_curve_traditional.png'), dpi=300, bbox_inches='tight')
+    roc_plot_path = os.path.join(
+        output_dir,
+        f'traditional_roc_curve_{level}_level.pdf',
+    )
+    plt.savefig(roc_plot_path, bbox_inches='tight')
     plt.close()
